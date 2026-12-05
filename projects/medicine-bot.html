@@ -11,7 +11,7 @@
 
   <!-- Google Fonts: Inter + Space Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet"
@@ -20,7 +20,7 @@
   <!-- Main stylesheet -->
   <link rel="stylesheet" href="../css/style.css" />
 </head>
-<body>
+<body id="top">
 
   <!-- Navigation (Modern Clean Style) -->
   <nav class="nav" id="navbar">
@@ -29,7 +29,7 @@
         <span class="logo-box">Zunait.dev</span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation Menu">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
 
@@ -41,10 +41,6 @@
         <a href="../index.html#certifications" class="nav-link">Honors</a>
         <a href="../index.html#contact" class="nav-link">Contact</a>
       </div>
-
-      <button id="themeToggleBtn" class="nav-theme-btn" aria-label="Toggle Theme">
-        <span class="theme-icon">☀</span>
-      </button>
     </div>
   </nav>
 
@@ -83,7 +79,7 @@
           </p>
         </div>
 
-        <div class="stats-grid" style="margin-top: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+        <div class="stats-grid project-stats-grid">
           <div class="stat-card reveal">
             <span class="stat-number">Python</span>
             <span class="stat-label mono">Core Language</span>
@@ -111,7 +107,7 @@
           <span class="section-num">02</span>
           <h2 class="section-title">Key Capabilities</h2>
         </div>
-        <div class="skills-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div class="skills-grid">
           <div class="skill-card reveal">
             <h3 class="skill-card-title">Automated Scheduling Engine</h3>
             <p class="skill-card-desc">
@@ -206,8 +202,8 @@
       </div>
       <div class="footer-divider"></div>
       <div class="footer-bottom-row">
-        <p class="footer-copy">&copy; 2026 All rights reserved.</p>
-        <a href="#navbar" class="footer-back-to-top">Back to top &uarr;</a>
+        <p class="footer-copy">&copy; <span id="footer-year">2026</span> All rights reserved.</p>
+        <a href="#top" class="footer-back-to-top">Back to top &uarr;</a>
       </div>
     </div>
   </footer>

@@ -20,37 +20,31 @@
   <!-- Main stylesheet -->
   <link rel="stylesheet" href="../css/style.css" />
 </head>
-<body>
+<body id="top">
 
-  <!-- Top progress bar -->
-  <div id="scroll-progress" class="top-progress-bar" aria-hidden="true"></div>
-
-  <!-- Navigation (Astro Style) -->
+  <!-- Navigation (Modern Clean Style) -->
   <nav class="nav" id="navbar">
     <div class="nav-inner">
       <a href="../index.html#projects" class="nav-logo" aria-label="Home">
-        <span class="logo-box">Zunait</span>
+        <span class="logo-box">Zunait.dev</span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation Menu">
-        MENU
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
 
       <div class="nav-links" id="navLinks">
         <a href="../index.html#about" class="nav-link">About</a>
         <a href="../index.html#skills" class="nav-link">Skills</a>
         <a href="../index.html#projects" class="nav-link active">Projects</a>
-        <a href="../index.html#education" class="nav-link">Education</a>
-        <a href="../index.html#certifications" class="nav-link">Certs</a>
+        <a href="../index.html#education" class="nav-link">Academics</a>
+        <a href="../index.html#certifications" class="nav-link">Honors</a>
         <a href="../index.html#contact" class="nav-link">Contact</a>
-        <button id="themeToggleBtn" class="nav-link" aria-label="Toggle Theme">
-          THEME: LIGHT
-        </button>
       </div>
     </div>
   </nav>
 
-  <main style="padding-top: 100px;">
+  <main style="padding-top: calc(var(--navbar-h) + 2rem);">
     <!-- Project Hero Header -->
     <section class="section reveal" style="min-height: auto; padding: 40px 0 2rem 0;">
       <div class="container">
@@ -66,7 +60,7 @@
             A high-performance console-based Hospital Management System built in C. Featuring structured binary file persistence and strict role-based access control.
           </p>
           <div class="hero-cta" style="margin-top: 1.5rem;">
-            <a href="https://github.com/AmiValoHoteChai/Hospital-Management-System" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <a href="https://github.com/zunait/Hospital-Management-System" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
               GitHub Repository &nearr;
             </a>
           </div>
@@ -90,7 +84,7 @@
           </p>
         </div>
 
-        <div class="stats-grid" style="margin-top: 2.5rem;">
+        <div class="stats-grid project-stats-grid">
           <div class="stat-card reveal">
             <span class="stat-number">C</span>
             <span class="stat-label mono">Language</span>
@@ -114,11 +108,11 @@
           <span class="section-num mono">02</span>
           <h2 class="section-title">Interface Design</h2>
         </div>
-        <p class="about-text" style="margin-bottom: 2.5rem;">
-          Interactive terminal interfaces captured inside brutalist window frames:
-        </p>
+        <div class="about-text" style="margin-bottom: 2.5rem;">
+          <p>Interactive terminal interfaces captured inside brutalist window frames:</p>
+        </div>
 
-        <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+        <div class="skills-grid screenshots-grid">
           <!-- Screenshot 1 -->
           <div class="screenshot-card reveal">
             <div class="screenshot-card-header">
@@ -181,34 +175,34 @@
           <h2 class="section-title">Key Features</h2>
         </div>
 
-        <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div class="skills-grid features-grid">
           <div class="skill-card reveal">
-            <h3 class="skill-name">Role-Based Authentication</h3>
-            <p class="skill-level" style="margin-top: 0.5rem; line-height: 1.6; text-transform: none;">
+            <h3 class="skill-card-title">Role-Based Authentication</h3>
+            <p class="skill-card-desc">
               Distinct portals and credential permissions for Admins, Doctors, and Receptionists.
             </p>
           </div>
           <div class="skill-card reveal">
-            <h3 class="skill-name">Patient Management</h3>
-            <p class="skill-level" style="margin-top: 0.5rem; line-height: 1.6; text-transform: none;">
+            <h3 class="skill-card-title">Patient Management</h3>
+            <p class="skill-card-desc">
               Add, view, search, update, and remove patient medical records efficiently.
             </p>
           </div>
           <div class="skill-card reveal">
-            <h3 class="skill-name">Doctor Management</h3>
-            <p class="skill-level" style="margin-top: 0.5rem; line-height: 1.6; text-transform: none;">
+            <h3 class="skill-card-title">Doctor Management</h3>
+            <p class="skill-card-desc">
               Track doctor availability, clinical specialties, and shift duty schedules.
             </p>
           </div>
           <div class="skill-card reveal">
-            <h3 class="skill-name">Data Persistence</h3>
-            <p class="skill-level" style="margin-top: 0.5rem; line-height: 1.6; text-transform: none;">
+            <h3 class="skill-card-title">Data Persistence</h3>
+            <p class="skill-card-desc">
               High-speed binary file I/O operations storing records safely in structured .dat files.
             </p>
           </div>
           <div class="skill-card reveal">
-            <h3 class="skill-name">CLI Navigation</h3>
-            <p class="skill-level" style="margin-top: 0.5rem; line-height: 1.6; text-transform: none;">
+            <h3 class="skill-card-title">CLI Navigation</h3>
+            <p class="skill-card-desc">
               Color-coded terminal output with ASCII headers for clear, effortless user navigation.
             </p>
           </div>
@@ -233,8 +227,7 @@
     </section>
   </main>
 
-  <!-- Footer (Modern Dot-Grid Style) -->
-    <!-- FOOTER (Modern Dot-Grid Style) -->
+  <!-- Modern Footer -->
   <footer id="footer" class="modern-footer">
     <div class="container footer-container">
       <div class="footer-top-row">
@@ -249,11 +242,11 @@
         </div>
         <ul class="footer-nav-links">
           <li><a href="../index.html#about">About</a></li>
-          <li><a href="../index.html#education">Academics</a></li>
           <li><a href="../index.html#skills">Skills</a></li>
           <li><a href="../index.html#projects">Projects</a></li>
-          <li><a href="../index.html#certifications">Experience</a></li>
-          <li><a href="https://github.com/AmiValoHoteChai" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="../index.html#education">Academics</a></li>
+          <li><a href="../index.html#certifications">Honors</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </div>
       <div class="footer-divider"></div>
@@ -261,7 +254,7 @@
         <p class="footer-copy">
           &copy; <span id="footer-year">2026</span> All rights reserved.
         </p>
-        <a href="#" class="footer-back-to-top">Back to top &uarr;</a>
+        <a href="#top" class="footer-back-to-top">Back to top &uarr;</a>
       </div>
     </div>
   </footer>

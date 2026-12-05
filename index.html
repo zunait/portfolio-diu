@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Zunait Hossain Ratul — Software Engineering Student at DIU. Portfolio showcasing backend systems, CLI tools, and web apps." />
-  <title>Zunait Hossain Ratul — Portfolio</title>
+  <meta name="description" content="Zunait Hossain Ratul - Software Engineering Student at DIU. Portfolio showcasing backend systems, CLI tools, and web apps." />
+  <title>Zunait Hossain Ratul - Portfolio</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/jpg" href="assets/favicon.jpg" />
@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ═══════════════════════════════════════════════
        NAVIGATION (Modern Clean Style)
@@ -46,11 +47,6 @@
         <a href="#certifications" class="nav-link">Honors</a>
         <a href="#contact"        class="nav-link">Contact</a>
       </div>
-
-      <!-- Theme toggle (right side) -->
-      <button id="themeToggleBtn" class="nav-theme-btn" aria-label="Toggle Theme">
-        <span class="theme-icon">☀</span>
-      </button>
     </div>
   </nav>
 
@@ -67,12 +63,11 @@
           Zunait<br /><span class="accent">Ratul</span>
         </h1>
         <p class="hero-desc">
-          Passionate about building high-performance systems, clean CLI
-          applications, and responsive modern web experiences.
+          Building reliable Linux services, low-level C CLI tools, custom Java server plugins, and fast vanilla web interfaces.
         </p>
         <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">View Projects →</a>
-          <a href="#contact"  class="btn btn-secondary">Get In Touch →</a>
+          <a href="#projects" class="btn btn-primary">View Projects &rarr;</a>
+          <a href="#contact"  class="btn btn-secondary">Get In Touch &rarr;</a>
         </div>
       </div>
 
@@ -83,7 +78,7 @@
             src="assets/profile.png"
             alt="Portrait of Zunait Hossain Ratul"
             class="profile-img"
-            onerror="this.src='assets/profile.jpg'"
+            onerror="this.onerror=null; this.src='assets/profile.jpg'"
           />
         </div>
       </div>
@@ -106,10 +101,10 @@
       <div class="about-body">
         <div class="about-text">
           <p>
-            I'm Zunait — a first-year Software Engineering student at Daffodil International University in Dhaka, Bangladesh.
+            I'm Zunait, a second-year Software Engineering student at Daffodil International University in Dhaka, Bangladesh.
           </p>
           <p>
-            I started coding out of curiosity, tinkering with mods and small scripts, and it grew into building things that solve actual problems. Whether it's backend tools, game server infrastructure, automation scripts, or web interfaces, I like keeping code clean, understanding the core fundamentals, and making things work reliably.
+            I started coding by tinkering with game mods and automation scripts, and moved into building tools that solve practical problems. Across backend services, Linux game infrastructure, and frontend interfaces, I focus on clean fundamentals and dependable execution.
           </p>
           <div class="about-links">
             <a href="mailto:251-35-362@diu.edu.bd" class="btn btn-primary">
@@ -241,116 +236,17 @@
         <h2 class="section-title">Projects</h2>
       </div>
 
+      <div class="project-filters" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (6)</button>
+        <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems &amp; CLI</button>
+        <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">Game Dev</button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web &amp; Bots</button>
+      </div>
+
       <div class="projects-grid">
 
-        <!-- ── PROJECT 1: Medicine Reminder Bot ── -->
-        <article class="project-card reveal">
-          <div class="project-card-inner">
-            <div class="project-screenshot" style="background: linear-gradient(135deg, #0b1926 0%, #132f4c 100%);">
-              <div class="screenshot-placeholder mono" style="color: #ffffff;">
-                <div style="font-size: 1.25rem; font-weight: 700; color: #38bdf8; margin-bottom: 0.35rem;">
-                  💊 Medicine Reminder Bot
-                </div>
-                <span style="opacity: 0.75; font-size: 0.78rem;">[ Telegram Bot &bull; Flask &bull; SQLite &bull; Systemd ]</span>
-              </div>
-            </div>
-
-            <div class="project-info">
-              <div class="project-tags">
-                <span class="tag">Python</span>
-                <span class="tag">Flask</span>
-                <span class="tag">SQLite</span>
-                <span class="tag">APScheduler</span>
-                <span class="tag">Telegram API</span>
-                <span class="tag">Systemd</span>
-              </div>
-              <h3 class="project-title">Medicine Reminder Bot</h3>
-              <p class="project-desc">
-                Daily medicine reminder service sending localized Bengali alerts (সকাল, দুপুর, রাত) with pre/post-meal grouping, backed by a secure Flask management dashboard and deployed as a Linux systemd daemon.
-              </p>
-
-              <div class="project-links">
-                <a
-                  href="projects/medicine-bot.html"
-                  class="btn btn-primary"
-                >VIEW DETAILS →</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ── PROJECT 2: QuakeBR — Minecraft Battle Royale ── -->
-        <article class="project-card reveal">
-          <div class="project-card-inner">
-            <div class="project-screenshot" style="background: linear-gradient(135deg, #241208 0%, #451a03 100%);">
-              <div class="screenshot-placeholder mono" style="color: #ffffff;">
-                <div style="font-size: 1.25rem; font-weight: 700; color: #fb923c; margin-bottom: 0.35rem;">
-                  🎯 QuakeBR — Battle Royale
-                </div>
-                <span style="opacity: 0.75; font-size: 0.78rem;">[ Raycast Ballistics &bull; Java Spigot &bull; Dynamic Queues ]</span>
-              </div>
-            </div>
-
-            <div class="project-info">
-              <div class="project-tags">
-                <span class="tag">Java</span>
-                <span class="tag">Spigot API</span>
-                <span class="tag">PaperMC</span>
-                <span class="tag">Raycast Mechanics</span>
-                <span class="tag">Game State Engine</span>
-              </div>
-              <h3 class="project-title">QuakeBR Plugin</h3>
-              <p class="project-desc">
-                Custom Minecraft Battle Royale plugin engineered in Java. Features custom weapon systems with instant raycast sniper ballistics (Railgun), automatic crossbow rifles (AK-47), and dynamic lobby queue state management.
-              </p>
-
-              <div class="project-links">
-                <a
-                  href="projects/quakebr.html"
-                  class="btn btn-primary"
-                >VIEW DETAILS →</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ── PROJECT 3: Dedicated SMP & Multiplayer Infrastructure ── -->
-        <article class="project-card reveal">
-          <div class="project-card-inner">
-            <div class="project-screenshot" style="background: linear-gradient(135deg, #062117 0%, #064e3b 100%);">
-              <div class="screenshot-placeholder mono" style="color: #ffffff;">
-                <div style="font-size: 1.25rem; font-weight: 700; color: #4ade80; margin-bottom: 0.35rem;">
-                  ⛏️ Dedicated SMP Infrastructure
-                </div>
-                <span style="opacity: 0.75; font-size: 0.78rem;">[ Linux Dedicated Hosting &bull; Custom Mechanics &bull; 20 TPS ]</span>
-              </div>
-            </div>
-
-            <div class="project-info">
-              <div class="project-tags">
-                <span class="tag">Linux Admin</span>
-                <span class="tag">PaperMC</span>
-                <span class="tag">Java Modding</span>
-                <span class="tag">Networking</span>
-                <span class="tag">Uptime Optimization</span>
-              </div>
-              <h3 class="project-title">Dedicated Survival Multiplayer Infrastructure</h3>
-              <p class="project-desc">
-                Configured and hosted a low-latency dedicated Linux game server maintaining a consistent 20 TPS for active concurrent players. Engineered tailored survival mode rules, custom item attributes, and automated backup routines.
-              </p>
-
-              <div class="project-links">
-                <a
-                  href="projects/smp-infrastructure.html"
-                  class="btn btn-primary"
-                >VIEW DETAILS →</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- ── PROJECT 4: Healthcare Management System ── -->
-        <article class="project-card reveal">
+        <!-- ── PROJECT 1: Healthcare Management System ── -->
+        <article class="project-card reveal" data-category="systems">
           <div class="project-card-inner">
             <div class="project-screenshot">
               <img
@@ -378,14 +274,20 @@
                 <a
                   href="projects/healthcare-management-system.html"
                   class="btn btn-primary"
-                >VIEW DETAILS →</a>
+                >VIEW DETAILS &rarr;</a>
+                <a
+                  href="https://github.com/zunait/Hospital-Management-System"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >GITHUB &nearr;</a>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- ── PROJECT 5: Perfume E-Commerce ── -->
-        <article class="project-card reveal">
+        <!-- ── PROJECT 2: Perfume E-Commerce ── -->
+        <article class="project-card reveal" data-category="web">
           <div class="project-card-inner">
             <div class="project-screenshot">
               <img
@@ -412,7 +314,183 @@
                 <a
                   href="projects/perfume-ecommerce.html"
                   class="btn btn-primary"
-                >VIEW DETAILS →</a>
+                >VIEW DETAILS &rarr;</a>
+                <a
+                  href="https://zunait.github.io/Perfume-Project/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >LIVE DEMO &nearr;</a>
+                <a
+                  href="https://github.com/zunait/Perfume-Project"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >GITHUB &nearr;</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── PROJECT 3: Player Skills Reborn Again ── -->
+        <article class="project-card reveal" data-category="game">
+          <div class="project-card-inner">
+            <div class="project-screenshot">
+              <img
+                src="assets/screenshots/playerskills/playerskills_gui.png"
+                alt="Player Skills Reborn Again Inventory GUI"
+                class="project-img"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="project-info">
+              <div class="project-tags">
+                <span class="tag">Java</span>
+                <span class="tag">Spigot API</span>
+                <span class="tag">PaperMC</span>
+                <span class="tag">YAML Config</span>
+              </div>
+              <h3 class="project-title">Player Skills Reborn Again</h3>
+              <p class="project-desc">
+                RPG skill progression plugin for modern Minecraft (1.20+) featuring custom inventory GUIs, passive attribute buffs, and modular YAML XP configuration.
+              </p>
+
+              <div class="project-links">
+                <a
+                  href="projects/player-skills-reborn.html"
+                  class="btn btn-primary"
+                >VIEW DETAILS &rarr;</a>
+                <a
+                  href="https://github.com/zunait/PlayerSkillsRebornAgain"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >GITHUB &nearr;</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── PROJECT 4: Medicine Reminder Bot ── -->
+        <article class="project-card reveal" data-category="web systems">
+          <div class="project-card-inner">
+            <div class="project-screenshot">
+              <div class="project-preview-window" aria-hidden="true">
+                <div class="project-preview-bar">
+                  <span>medbot.service · apscheduler</span>
+                  <div class="project-preview-dots"><span></span><span></span><span></span></div>
+                </div>
+                <div class="project-preview-body">
+                  <div class="preview-line"><span class="preview-prompt">$</span><span>systemctl status medbot</span><span class="preview-ok">active</span></div>
+                  <div class="preview-line"><span class="preview-prompt">08:00</span><span class="preview-dim">সকাল · pre-meal alert sent</span></div>
+                  <div class="preview-line"><span class="preview-prompt">13:30</span><span class="preview-dim">দুপুর · post-meal alert queued</span></div>
+                  <div class="preview-line"><span class="preview-prompt">21:00</span><span class="preview-dim">রাত · sqlite + flask dashboard</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Flask</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">APScheduler</span>
+                <span class="tag">Telegram API</span>
+                <span class="tag">Systemd</span>
+              </div>
+              <h3 class="project-title">Medicine Reminder Bot</h3>
+              <p class="project-desc">
+                Daily medicine reminder service sending localized Bengali alerts (সকাল, দুপুর, রাত) with pre/post-meal grouping, backed by a secure Flask management dashboard and deployed as a Linux systemd daemon.
+              </p>
+
+              <div class="project-links">
+                <a
+                  href="projects/medicine-bot.html"
+                  class="btn btn-primary"
+                >VIEW DETAILS &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── PROJECT 5: QuakeBR — Minecraft Battle Royale ── -->
+        <article class="project-card reveal" data-category="game">
+          <div class="project-card-inner">
+            <div class="project-screenshot">
+              <div class="project-preview-window" aria-hidden="true">
+                <div class="project-preview-bar">
+                  <span>quakebr · hitscan engine</span>
+                  <div class="project-preview-dots"><span></span><span></span><span></span></div>
+                </div>
+                <div class="project-preview-body">
+                  <div class="preview-line"><span class="preview-prompt">&gt;</span><span>/qbr join arena-01</span><span class="preview-ok">READY</span></div>
+                  <div class="preview-line"><span class="preview-prompt">RAY</span><span class="preview-dim">railgun vector step 0.25m hitscan</span></div>
+                  <div class="preview-line"><span class="preview-prompt">NBT</span><span class="preview-dim">ak47 burst scheduler + recoil</span></div>
+                  <div class="preview-line"><span class="preview-prompt">FSM</span><span class="preview-dim">LOBBY -&gt; COUNTDOWN -&gt; MATCH</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-tags">
+                <span class="tag">Java</span>
+                <span class="tag">Spigot API</span>
+                <span class="tag">PaperMC</span>
+                <span class="tag">Raycast Mechanics</span>
+                <span class="tag">Game State Engine</span>
+              </div>
+              <h3 class="project-title">QuakeBR Plugin</h3>
+              <p class="project-desc">
+                Custom Minecraft Battle Royale plugin engineered in Java. Features custom weapon systems with instant raycast sniper ballistics (Railgun), automatic crossbow rifles (AK-47), and dynamic lobby queue state management.
+              </p>
+
+              <div class="project-links">
+                <a
+                  href="projects/quakebr.html"
+                  class="btn btn-primary"
+                >VIEW DETAILS &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── PROJECT 6: Dedicated SMP & Multiplayer Infrastructure ── -->
+        <article class="project-card reveal" data-category="systems game">
+          <div class="project-card-inner">
+            <div class="project-screenshot">
+              <div class="project-preview-window" aria-hidden="true">
+                <div class="project-preview-bar">
+                  <span>smp-host · debian linux</span>
+                  <div class="project-preview-dots"><span></span><span></span><span></span></div>
+                </div>
+                <div class="project-preview-body">
+                  <div class="preview-line"><span class="preview-prompt">$</span><span>tps --window 1m,5m,15m</span><span class="preview-ok">20.0</span></div>
+                  <div class="preview-line"><span class="preview-prompt">JVM</span><span class="preview-dim">-XX:+UseG1GC aikar flags active</span></div>
+                  <div class="preview-line"><span class="preview-prompt">UFW</span><span class="preview-dim">25565/tcp allow · ssh key-only</span></div>
+                  <div class="preview-line"><span class="preview-prompt">CRON</span><span class="preview-dim">hourly world-snapshot.tar.gz</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-tags">
+                <span class="tag">Linux Admin</span>
+                <span class="tag">PaperMC</span>
+                <span class="tag">Java Modding</span>
+                <span class="tag">Networking</span>
+                <span class="tag">Uptime Optimization</span>
+              </div>
+              <h3 class="project-title">Dedicated Survival Multiplayer Infrastructure</h3>
+              <p class="project-desc">
+                Configured and hosted a low-latency dedicated Linux game server maintaining a consistent 20 TPS for active concurrent players. Engineered tailored survival mode rules, custom item attributes, and automated backup routines.
+              </p>
+
+              <div class="project-links">
+                <a
+                  href="projects/smp-infrastructure.html"
+                  class="btn btn-primary"
+                >VIEW DETAILS &rarr;</a>
               </div>
             </div>
           </div>
@@ -438,7 +516,7 @@
         <!-- University Education (2025 — Present) -->
         <div class="edu-card reveal">
           <div class="edu-meta">
-            <span class="edu-year mono">2025 — Present</span>
+            <span class="edu-year mono">2025 - Present</span>
           </div>
           <div class="edu-body">
             <h3 class="edu-degree">BSc in Software Engineering</h3>
@@ -453,7 +531,7 @@
             <span class="edu-year mono">HSC</span>
           </div>
           <div class="edu-body">
-            <h3 class="edu-degree">Higher Secondary Certificate &mdash; Science</h3>
+            <h3 class="edu-degree">Higher Secondary Certificate &middot; Science</h3>
             <p class="edu-institution">Government Science College</p>
             <p class="edu-note">Tejgaon, Dhaka, Bangladesh</p>
           </div>
@@ -465,7 +543,7 @@
             <span class="edu-year mono">SSC</span>
           </div>
           <div class="edu-body">
-            <h3 class="edu-degree">Secondary School Certificate &mdash; Science</h3>
+            <h3 class="edu-degree">Secondary School Certificate &middot; Science</h3>
             <p class="edu-institution">Dhaka Cantonment Board Adarsha Bidyaniketon</p>
             <p class="edu-note">Dhaka Cantonment, Dhaka, Bangladesh</p>
           </div>
@@ -482,7 +560,7 @@
     <div class="container">
 
       <div class="section-header">
-        <span class="section-num">Honors & Milestones</span>
+        <span class="section-num">Honors &amp; Milestones</span>
         <h2 class="section-title">Honors &amp; Awards</h2>
       </div>
 
@@ -490,21 +568,36 @@
       <div class="certs-grid">
 
         <div class="cert-card reveal">
-          <div class="cert-icon" style="font-size: 1.6rem; margin-bottom: 0.25rem;">🏅</div>
+          <div class="cert-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6" />
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+            </svg>
+          </div>
           <h3 class="cert-title">Dean's Awardee</h3>
           <p class="cert-issuer">Daffodil International University</p>
           <p class="cert-date mono">Fall 2025</p>
         </div>
 
         <div class="cert-card reveal">
-          <div class="cert-icon" style="font-size: 1.6rem; margin-bottom: 0.25rem;">📐</div>
+          <div class="cert-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20h18L3 4v16Z" />
+              <path d="M7 16h5" />
+            </svg>
+          </div>
           <h3 class="cert-title">Math Olympiad</h3>
           <p class="cert-issuer">11th Position</p>
           <p class="cert-date mono">Mathematics Competition</p>
         </div>
 
         <div class="cert-card reveal">
-          <div class="cert-icon" style="font-size: 1.6rem; margin-bottom: 0.25rem;">💻</div>
+          <div class="cert-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
           <h3 class="cert-title">CodeTrap</h3>
           <p class="cert-issuer">14th Position</p>
           <p class="cert-date mono">Competitive Programming Contest</p>
@@ -522,7 +615,7 @@
 
       <div class="section-header">
         <span class="section-num">Get in Touch</span>
-        <h2 class="section-title">Contact.</h2>
+        <h2 class="section-title">Contact</h2>
       </div>
 
       <div class="contact-body-new">
@@ -537,12 +630,12 @@
               Send Email &rarr;
             </a>
             <a
-              href="https://github.com/AmiValoHoteChai"
+              href="https://github.com/zunait"
               target="_blank"
               rel="noopener noreferrer"
               class="contact-btn contact-btn-secondary"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0">
                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
               </svg>
               GitHub Profile &#8599;
@@ -554,7 +647,10 @@
           <div class="contact-info-list">
             <div class="contact-info-item">
               <span class="contact-info-label">Email</span>
-              <a href="mailto:251-35-362@diu.edu.bd" class="contact-info-value">251-35-362@diu.edu.bd</a>
+              <div class="contact-email-row">
+                <a href="mailto:251-35-362@diu.edu.bd" class="contact-info-value">251-35-362@diu.edu.bd</a>
+                <button type="button" id="copyEmailBtn" class="copy-btn" data-copy="251-35-362@diu.edu.bd" aria-label="Copy email address">COPY</button>
+              </div>
             </div>
             <div class="contact-info-item">
               <span class="contact-info-label">Location</span>

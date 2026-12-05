@@ -2,12 +2,12 @@
  * main.js — Vanilla JS for Zunait Hossain Ratul's Portfolio
  *
  * Features:
- *  1. Light / Dark theme toggle (saved to localStorage)
- *  2. Mobile navbar hamburger toggle
- *  3. Scroll progress bar
- *  4. Scroll-reveal animation (IntersectionObserver)
- *  5. Skill bar animation (IntersectionObserver on skills section)
- *  6. Active nav link highlighting based on scroll position
+ *  1. Mobile navbar hamburger toggle
+ *  2. Top scroll progress bar
+ *  3. Scroll-reveal animation (IntersectionObserver)
+ *  4. Active nav link highlighting based on scroll position
+ *  5. Project category filter tabs
+ *  6. One-click email copy button
  *  7. Footer year auto-update
  */
 
@@ -17,59 +17,20 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   /* ═══════════════════════════════════════════
-     1. THEME TOGGLE (Default: LIGHT MODE)
-     Reads saved preference from localStorage.
-     Toggles the data-theme attribute on <html>.
-     Updates the button label to match current theme.
-  ═══════════════════════════════════════════ */
-
-  const html = document.documentElement;
-  const themeToggle = document.getElementById('themeToggleBtn');
-
-  /**
-   * Apply a theme ('light' | 'midnight' / 'dark') and save it.
-   * @param {string} theme
-   */
-  function applyTheme(theme) {
-    if (theme === 'dark' || theme === 'midnight') {
-      html.setAttribute('data-theme', 'midnight');
-      if (themeToggle) {
-        themeToggle.innerHTML = '<span class="theme-icon">☽</span>';
-        themeToggle.setAttribute('aria-label', 'Switch to Light Mode');
-      }
-    } else {
-      html.removeAttribute('data-theme');
-      if (themeToggle) {
-        themeToggle.innerHTML = '<span class="theme-icon">☀</span>';
-        themeToggle.setAttribute('aria-label', 'Switch to Dark Mode');
-      }
-    }
-    localStorage.setItem('portfolio-theme', theme);
-  }
-
-  // On page load, restore saved theme (DEFAULT: LIGHT)
-  const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
-  applyTheme(savedTheme);
-
-  // Toggle between light and dark on button click
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const isDark = html.getAttribute('data-theme') === 'midnight' || html.getAttribute('data-theme') === 'dark';
-      applyTheme(isDark ? 'light' : 'midnight');
-    });
-  }
-
-
-  /* ═══════════════════════════════════════════
-     2. MOBILE MENU / NAV TOGGLE (Astro Style)
+     1. MOBILE MENU / NAV TOGGLE
      Shows / hides the .nav-links list on mobile.
-     Toggles between 'MENU' and 'CLOSE'.
   ═══════════════════════════════════════════ */
 
   const navToggle = document.getElementById('navToggle');
   const navLinks  = document.getElementById('navLinks');
 
   if (navToggle && navLinks) {
+    const closeMobileMenu = () => {
+      navLinks.classList.remove('active');
+      navToggle.classList.remove('active');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
+
     navToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('active');
       navToggle.classList.toggle('active', isOpen);
@@ -78,11 +39,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Close the mobile menu when any navigation anchor link is clicked
     navLinks.querySelectorAll('a.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.textContent = 'MENU';
-      });
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && navLinks.classList.contains('active')) {
+        closeMobileMenu();
+      }
     });
   }
 
@@ -90,7 +59,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ═══════════════════════════════════════════
-     4. SCROLL-REVEAL ANIMATION
+     2. SCROLL PROGRESS HAIRLINE
+  ═══════════════════════════════════════════ */
+
+  const progressBar = document.getElementById('scrollProgress');
+  function updateScrollProgress() {
+    if (!progressBar) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+    progressBar.style.width = `${pct}%`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+
+  /* ═══════════════════════════════════════════
+     3. SCROLL-REVEAL ANIMATION
      All elements with class .reveal start hidden
      (opacity: 0, translated down) in CSS.
      An IntersectionObserver adds .revealed when
@@ -99,26 +83,41 @@ document.addEventListener('DOMContentLoaded', () => {
   ═══════════════════════════════════════════ */
 
   const revealElements = document.querySelectorAll('.reveal');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          // Once revealed we don't need to observe it anymore
-          revealObserver.unobserve(entry.target);
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach(el => el.classList.add('revealed'));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0,
+        rootMargin: '0px',
+      }
+    );
+
+    const revealVisibleOrPassed = () => {
+      revealElements.forEach(el => {
+        if (el.classList.contains('revealed')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          el.classList.add('revealed');
+          revealObserver.unobserve(el);
         }
       });
-    },
-    {
-      // Fire when 10% of the element is visible
-      threshold: 0.1,
-      // Start slightly before it reaches the viewport edge
-      rootMargin: '0px 0px -40px 0px',
-    }
-  );
+    };
 
-  revealElements.forEach(el => revealObserver.observe(el));
+    revealElements.forEach(el => revealObserver.observe(el));
+    revealVisibleOrPassed();
+    window.addEventListener('hashchange', () => setTimeout(revealVisibleOrPassed, 50));
+  }
 
 
   /* ═══════════════════════════════════════════
@@ -137,18 +136,25 @@ document.addEventListener('DOMContentLoaded', () => {
    * and highlight the matching nav link.
    */
   function updateActiveNav() {
-    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    if (!sections.length) return;
 
     let currentSectionId = '';
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
 
-    sections.forEach(section => {
-      const sectionTop    = section.offsetTop;
-      const sectionBottom = sectionTop + section.offsetHeight;
+    if (atBottom) {
+      currentSectionId = sections[sections.length - 1].getAttribute('id');
+    } else {
+      const scrollPos = window.scrollY + window.innerHeight * 0.35;
 
-      if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
-        currentSectionId = section.getAttribute('id');
-      }
-    });
+      sections.forEach(section => {
+        const sectionTop    = section.offsetTop;
+        const sectionBottom = sectionTop + section.offsetHeight;
+
+        if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+          currentSectionId = section.getAttribute('id');
+        }
+      });
+    }
 
     // Update nav links
     allNavLinks.forEach(link => {
@@ -163,6 +169,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
   updateActiveNav(); // Run once on load
+
+
+  /* ═══════════════════════════════════════════
+     5. PROJECT CATEGORY FILTER
+  ═══════════════════════════════════════════ */
+
+  const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+  const projectCards = document.querySelectorAll('.project-card[data-category]');
+
+  if (filterBtns.length && projectCards.length) {
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterBtns.forEach(b => {
+          const isMatch = b === btn;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-pressed', String(isMatch));
+        });
+
+        projectCards.forEach(card => {
+          const categories = (card.getAttribute('data-category') || '').split(' ');
+          const show = filter === 'all' || categories.includes(filter);
+          card.classList.toggle('is-hidden', !show);
+          if (show) card.classList.add('revealed');
+        });
+
+        updateActiveNav();
+        updateScrollProgress();
+      });
+    });
+  }
+
+
+  /* ═══════════════════════════════════════════
+     6. EMAIL COPY TO CLIPBOARD
+  ═══════════════════════════════════════════ */
+
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
+  if (copyEmailBtn) {
+    let resetTimer = null;
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.getAttribute('data-copy') || '';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyEmailBtn.textContent = 'COPIED';
+        copyEmailBtn.classList.add('copied');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          copyEmailBtn.textContent = 'COPY';
+          copyEmailBtn.classList.remove('copied');
+        }, 1800);
+      } catch {
+        copyEmailBtn.textContent = '251-35-362@diu.edu.bd';
+      }
+    });
+  }
 
 
   /* ═══════════════════════════════════════════
