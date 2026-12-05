@@ -3,13 +3,13 @@
  *
  * Features:
  *  1. Mobile navbar hamburger toggle
- *  2. Scroll progress hairline & floating quick-dock
+ *  2. Scroll progress hairline
  *  3. Scroll-reveal animation (IntersectionObserver)
- *  4. Active nav & dock link highlighting
+ *  4. Active nav link highlighting
  *  5. Project category filters & skill-tag cross-highlight
  *  6. Tactile card spotlight sheen
- *  7. Command palette (Ctrl/Cmd+K or /)
- *  8. Project Quick-View modal & case-study screenshot lightbox
+ *  7. Project Quick-View modal & case-study screenshot lightbox
+ *  8. Command palette (Ctrl/Cmd+K or /)
  *  9. Email copy button & footer auto year
  */
 
@@ -23,7 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const navToggle = document.getElementById('navToggle');
   const navLinks  = document.getElementById('navLinks');
-  const quickDock = document.getElementById('quickDock');
 
   const closeMobileMenu = () => {
     if (!navLinks || !navToggle) return;
@@ -37,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const isOpen = navLinks.classList.toggle('active');
       navToggle.classList.toggle('active', isOpen);
       navToggle.setAttribute('aria-expanded', String(isOpen));
-      if (quickDock && isOpen) quickDock.classList.remove('is-visible');
     });
 
     navLinks.querySelectorAll('a.nav-link').forEach(link => {
@@ -59,25 +57,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ═══════════════════════════════════════════
-     2. SCROLL PROGRESS HAIRLINE & QUICK DOCK
+     2. SCROLL PROGRESS HAIRLINE
   ═══════════════════════════════════════════ */
 
   const progressBar = document.getElementById('scrollProgress');
-  const footerEl    = document.getElementById('footer');
 
   function updateScrollChrome() {
-    if (progressBar) {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
-      progressBar.style.width = `${pct}%`;
-    }
-
-    if (quickDock) {
-      const menuOpen = navLinks && navLinks.classList.contains('active');
-      const footerVisible = footerEl && footerEl.getBoundingClientRect().top < window.innerHeight - 40;
-      const showDock = !menuOpen && !footerVisible && window.scrollY > 280;
-      quickDock.classList.toggle('is-visible', showDock);
-    }
+    if (!progressBar) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+    progressBar.style.width = `${pct}%`;
   }
 
   window.addEventListener('scroll', updateScrollChrome, { passive: true });
@@ -122,12 +111,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ═══════════════════════════════════════════
-     4. ACTIVE NAV & DOCK LINK HIGHLIGHTING
+     4. ACTIVE NAV LINK HIGHLIGHTING
   ═══════════════════════════════════════════ */
 
-  const sections     = document.querySelectorAll('section[id]');
-  const allNavLinks  = document.querySelectorAll('a.nav-link');
-  const allDockLinks = document.querySelectorAll('a.dock-link');
+  const sections    = document.querySelectorAll('section[id]');
+  const allNavLinks = document.querySelectorAll('a.nav-link');
 
   function updateActiveNav() {
     if (!sections.length) return;
@@ -150,7 +138,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const activeHash = '#' + currentSectionId;
     allNavLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === activeHash));
-    allDockLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === activeHash));
   }
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
@@ -577,11 +564,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!cmdDialog.open) cmdDialog.showModal();
     setTimeout(() => input.focus(), 20);
   }
-
-  const cmdOpenBtn = document.getElementById('cmdOpenBtn');
-  const dockCmdBtn = document.getElementById('dockCmdBtn');
-  if (cmdOpenBtn) cmdOpenBtn.addEventListener('click', openCmdPalette);
-  if (dockCmdBtn) dockCmdBtn.addEventListener('click', openCmdPalette);
 
   document.addEventListener('keydown', (e) => {
     const tag = document.activeElement ? document.activeElement.tagName : '';
