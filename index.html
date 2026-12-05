@@ -47,6 +47,10 @@
         <a href="#certifications" class="nav-link">Honors</a>
         <a href="#contact"        class="nav-link">Contact</a>
       </div>
+
+      <button type="button" id="cmdOpenBtn" class="nav-cmd-btn" aria-label="Open quick navigation palette">
+        <span>Jump</span><span>⌘K</span>
+      </button>
     </div>
   </nav>
 
@@ -146,6 +150,7 @@
         <span class="section-num">What I Know</span>
         <h2 class="section-title">Skills &amp; Expertise</h2>
       </div>
+      <p class="skills-hint">Click any tag to filter matching projects</p>
 
       <div class="skills-grid">
 
@@ -159,11 +164,11 @@
             Crafting responsive, accessible web interfaces and modular architectures using semantic standards, modern layouts, and clean DOM manipulation without unnecessary overhead.
           </p>
           <div class="skill-card-tags">
-            <span class="tag">HTML5</span>
-            <span class="tag">CSS3</span>
-            <span class="tag">JavaScript (ES6+)</span>
-            <span class="tag">Responsive UI</span>
-            <span class="tag">DOM API</span>
+            <button type="button" class="tag tag-btn" data-skill-filter="web">HTML5</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="web">CSS3</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="web">JavaScript (ES6+)</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="web">Responsive UI</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="web">DOM API</button>
           </div>
         </div>
 
@@ -177,11 +182,11 @@
             Writing robust Python scripts for automated data extraction across dynamic web pages, parsing complex DOMs, structuring datasets, and automating repetitive backend workflows.
           </p>
           <div class="skill-card-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Web Scraping</span>
-            <span class="tag">DOM Parsing</span>
-            <span class="tag">Data Extraction</span>
-            <span class="tag">Task Automation</span>
+            <button type="button" class="tag tag-btn" data-skill-filter="web">Python</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="web">Web Scraping</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="web">DOM Parsing</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="systems">Data Extraction</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="systems">Task Automation</button>
           </div>
         </div>
 
@@ -195,11 +200,11 @@
             Configuring, securing, and maintaining dedicated Linux servers, background daemon management via systemd, socket routing, resource monitoring, and ensuring high service availability.
           </p>
           <div class="skill-card-tags">
-            <span class="tag">Linux (Ubuntu/Debian)</span>
-            <span class="tag">Systemd Services</span>
-            <span class="tag">Dedicated Hosting</span>
-            <span class="tag">Networking</span>
-            <span class="tag">SSH</span>
+            <button type="button" class="tag tag-btn" data-skill-filter="systems">Linux (Ubuntu/Debian)</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="systems">Systemd Services</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="systems">Dedicated Hosting</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="systems">Networking</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="systems">SSH</button>
           </div>
         </div>
 
@@ -213,11 +218,11 @@
             Architected and administered dedicated Minecraft servers with 20 TPS performance. Programmed custom Java plugins (Spigot/Paper) with raycasting ballistics and survival mechanics; created parkour mechanics in Roblox via Lua.
           </p>
           <div class="skill-card-tags">
-            <span class="tag">Java</span>
-            <span class="tag">Spigot / Paper API</span>
-            <span class="tag">Multiplayer Ops</span>
-            <span class="tag">Lua</span>
-            <span class="tag">Roblox Studio</span>
+            <button type="button" class="tag tag-btn" data-skill-filter="game">Java</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="game">Spigot / Paper API</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="systems">Multiplayer Ops</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="game">Lua</button>
+            <button type="button" class="tag tag-btn" data-skill-filter="game">Roblox Studio</button>
           </div>
         </div>
 
@@ -246,15 +251,16 @@
       <div class="projects-grid">
 
         <!-- ── PROJECT 1: Healthcare Management System ── -->
-        <article class="project-card reveal" data-category="systems">
+        <article class="project-card reveal" data-category="systems" data-project-id="hms">
           <div class="project-card-inner">
-            <div class="project-screenshot">
+            <div class="project-screenshot" role="button" tabindex="0" aria-label="Quick view Healthcare Management System">
               <img
                 src="assets/screenshots/hms/main_menu.png"
                 alt="Healthcare Management System CLI Screenshot"
                 class="project-img"
                 loading="lazy"
               />
+              <span class="preview-zoom-pill">QUICK VIEW</span>
             </div>
 
             <div class="project-info">
@@ -287,15 +293,16 @@
         </article>
 
         <!-- ── PROJECT 2: Perfume E-Commerce ── -->
-        <article class="project-card reveal" data-category="web">
+        <article class="project-card reveal" data-category="web" data-project-id="perfume">
           <div class="project-card-inner">
-            <div class="project-screenshot">
+            <div class="project-screenshot" role="button" tabindex="0" aria-label="Quick view Perfume E-Commerce">
               <img
                 src="assets/screenshots/perfume/Screenshot 2026-01-04 003142.png"
                 alt="Perfume E-Commerce Showcase"
                 class="project-img"
                 loading="lazy"
               />
+              <span class="preview-zoom-pill">QUICK VIEW</span>
             </div>
 
             <div class="project-info">
@@ -333,15 +340,16 @@
         </article>
 
         <!-- ── PROJECT 3: Player Skills Reborn Again ── -->
-        <article class="project-card reveal" data-category="game">
+        <article class="project-card reveal" data-category="game" data-project-id="playerskills">
           <div class="project-card-inner">
-            <div class="project-screenshot">
+            <div class="project-screenshot" role="button" tabindex="0" aria-label="Quick view Player Skills Reborn Again">
               <img
                 src="assets/screenshots/playerskills/playerskills_gui.png"
                 alt="Player Skills Reborn Again Inventory GUI"
                 class="project-img"
                 loading="lazy"
               />
+              <span class="preview-zoom-pill">QUICK VIEW</span>
             </div>
 
             <div class="project-info">
@@ -373,9 +381,9 @@
         </article>
 
         <!-- ── PROJECT 4: Medicine Reminder Bot ── -->
-        <article class="project-card reveal" data-category="web systems">
+        <article class="project-card reveal" data-category="web systems" data-project-id="medbot">
           <div class="project-card-inner">
-            <div class="project-screenshot">
+            <div class="project-screenshot" role="button" tabindex="0" aria-label="Quick view Medicine Reminder Bot">
               <div class="project-preview-window" aria-hidden="true">
                 <div class="project-preview-bar">
                   <span>medbot.service · apscheduler</span>
@@ -388,6 +396,7 @@
                   <div class="preview-line"><span class="preview-prompt">21:00</span><span class="preview-dim">রাত · sqlite + flask dashboard</span></div>
                 </div>
               </div>
+              <span class="preview-zoom-pill">QUICK VIEW</span>
             </div>
 
             <div class="project-info">
@@ -415,9 +424,9 @@
         </article>
 
         <!-- ── PROJECT 5: QuakeBR — Minecraft Battle Royale ── -->
-        <article class="project-card reveal" data-category="game">
+        <article class="project-card reveal" data-category="game" data-project-id="quakebr">
           <div class="project-card-inner">
-            <div class="project-screenshot">
+            <div class="project-screenshot" role="button" tabindex="0" aria-label="Quick view QuakeBR Plugin">
               <div class="project-preview-window" aria-hidden="true">
                 <div class="project-preview-bar">
                   <span>quakebr · hitscan engine</span>
@@ -430,6 +439,7 @@
                   <div class="preview-line"><span class="preview-prompt">FSM</span><span class="preview-dim">LOBBY -&gt; COUNTDOWN -&gt; MATCH</span></div>
                 </div>
               </div>
+              <span class="preview-zoom-pill">QUICK VIEW</span>
             </div>
 
             <div class="project-info">
@@ -456,9 +466,9 @@
         </article>
 
         <!-- ── PROJECT 6: Dedicated SMP & Multiplayer Infrastructure ── -->
-        <article class="project-card reveal" data-category="systems game">
+        <article class="project-card reveal" data-category="systems game" data-project-id="smp">
           <div class="project-card-inner">
-            <div class="project-screenshot">
+            <div class="project-screenshot" role="button" tabindex="0" aria-label="Quick view Dedicated SMP Infrastructure">
               <div class="project-preview-window" aria-hidden="true">
                 <div class="project-preview-bar">
                   <span>smp-host · debian linux</span>
@@ -471,6 +481,7 @@
                   <div class="preview-line"><span class="preview-prompt">CRON</span><span class="preview-dim">hourly world-snapshot.tar.gz</span></div>
                 </div>
               </div>
+              <span class="preview-zoom-pill">QUICK VIEW</span>
             </div>
 
             <div class="project-info">
@@ -714,6 +725,17 @@
 
     </div>
   </footer>
+
+  <!-- Floating quick-navigation dock -->
+  <nav class="quick-dock" id="quickDock" aria-label="Quick section jump">
+    <a href="#about" class="dock-link">About</a>
+    <a href="#skills" class="dock-link">Skills</a>
+    <a href="#projects" class="dock-link">Projects</a>
+    <a href="#certifications" class="dock-link">Honors</a>
+    <a href="#contact" class="dock-link">Contact</a>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" class="dock-cmd-btn" id="dockCmdBtn" aria-label="Open command palette">⌘K</button>
+  </nav>
 
   <!-- Main script -->
   <script src="js/main.js"></script>
